@@ -1,0 +1,56 @@
+@model EAMS_Using_Entityframeworkcore.Models.AttendanceModel
+
+@{
+    ViewData["Title"] = "Attendance Details";
+}
+
+<h2>Attendance Details</h2>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">
+        Employee
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.Employee?.Name
+    </dd>
+
+    <dt class="col-sm-3">
+        Attendance Date
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.AttendanceDate.ToShortDateString()
+    </dd>
+
+    <dt class="col-sm-3">
+        Check In
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.CheckIn
+    </dd>
+
+    <dt class="col-sm-3">
+        Check Out
+    </dt>
+
+    <dd class="col-sm-9">
+        @Model.CheckOut
+    </dd>
+
+</dl>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.AttendanceId"
+   class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-action="Index"
+   class="btn btn-secondary">
+    Back
+</a>

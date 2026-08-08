@@ -1,0 +1,77 @@
+@model EAMS_Using_Entityframeworkcore.Models.AttendanceModel
+
+@{
+    ViewData["Title"] = "Edit Attendance";
+}
+
+<h2>Edit Attendance</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="AttendanceId" />
+
+            <div class="mb-3">
+                <label asp-for="EmployeeId" class="form-label"></label>
+
+                <select asp-for="EmployeeId"
+                        asp-items="ViewBag.EmployeeId"
+                        class="form-control">
+                </select>
+
+                <span asp-validation-for="EmployeeId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AttendanceDate" class="form-label"></label>
+
+                <input asp-for="AttendanceDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="AttendanceDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CheckIn" class="form-label"></label>
+
+                <input asp-for="CheckIn"
+                       type="time"
+                       class="form-control" />
+
+                <span asp-validation-for="CheckIn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CheckOut" class="form-label"></label>
+
+                <input asp-for="CheckOut"
+                       type="time"
+                       class="form-control" />
+
+                <span asp-validation-for="CheckOut" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Save</button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

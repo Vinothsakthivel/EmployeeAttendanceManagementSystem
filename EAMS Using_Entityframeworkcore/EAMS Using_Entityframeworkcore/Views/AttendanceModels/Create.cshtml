@@ -1,0 +1,75 @@
+@model EAMS_Using_Entityframeworkcore.Models.AttendanceModel
+
+@{
+    ViewData["Title"] = "Create Attendance";
+}
+
+<h2>Create Attendance</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Create">
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="EmployeeId" class="control-label"></label>
+
+                <select asp-for="EmployeeId"
+                        asp-items="ViewBag.EmployeeId"
+                        class="form-control">
+                    <option value="">-- Select Employee --</option>
+                </select>
+
+                <span asp-validation-for="EmployeeId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="AttendanceDate" class="control-label"></label>
+
+                <input asp-for="AttendanceDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="AttendanceDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CheckIn" class="control-label"></label>
+
+                <input asp-for="CheckIn"
+                       type="time"
+                       class="form-control" />
+
+                <span asp-validation-for="CheckIn" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CheckOut" class="control-label"></label>
+
+                <input asp-for="CheckOut"
+                       type="time"
+                       class="form-control" />
+
+                <span asp-validation-for="CheckOut" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
